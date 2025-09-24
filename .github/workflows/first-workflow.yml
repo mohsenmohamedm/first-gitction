@@ -1,0 +1,24 @@
+name: First Workflow
+
+# هنا بحدد التريجرز
+on:
+  push:
+    branches:
+      - main       # يشتغل لما نعمل push للـ main
+  pull_request:
+    branches:
+      - main       # يشتغل لما يتعمل PR للـ main
+
+jobs:
+  build:           # اسم الجوب (ممكن تسميها أي حاجة)
+    runs-on: ubuntu-latest   # نوع السيرفر اللي هيشغل الأوامر
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3   # يعمل clone للكود جوة السيرفر
+
+      - name: Print hello
+        run: echo "Hello from my first workflow!"
+
+      - name: List files
+        run: ls -la
